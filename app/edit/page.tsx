@@ -19,12 +19,12 @@ export default function EditPage() {
       title: data.title,
       description: data.description,
     });
-    router.push("/"); // Volta para a Home
+    router.push("/");
   }
 
   return (
     <main className="p-8">
-      <h1 className="text-2xl font-bold mb-4">✏️ Editar Tarefa</h1>
+      <h1 className="text-2xl font-bold mb-4">Editar Tarefa</h1>
 
       <FormTasks
         defaultValues={{

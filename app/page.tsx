@@ -62,7 +62,7 @@ export default function Home() {
 
   return (
     <main className="p-8">
-      <h1 className="text-2xl font-bold">📝 Lista de Tarefas</h1>
+      <h1 className="text-2xl font-bold">Lista de Tarefas</h1>
 
       <FormTasks
         defaultValues={{
@@ -75,19 +75,19 @@ export default function Home() {
 
       <div className="mt-4 flex gap-2">
         <button
-          className={`px-4 py-2 rounded ${filter === 'all' ? 'bg-blue-400 text-white' : 'bg-gray-200'}`}
+          className={`px-4 py-2 rounded ${filter === 'all' ? 'bg-blue-800 text-white' : 'bg-blue-30300 hover:bg-blue-500 duration-250'}`}
           onClick={() => setFilter('all')}
         >
           Todas
         </button>
         <button
-          className={`px-4 py-2 rounded ${filter === 'pending' ? 'bg-yellow-400 text-white' : 'bg-yellow-200'}`}
+          className={`px-4 py-2 rounded ${filter === 'pending' ? 'bg-yellow-800 text-white' : 'bg-yellow-300 hover:bg-yellow-500 duration-250'}`}
           onClick={() => setFilter('pending')}
         >
           Pendentes
         </button>
         <button
-          className={`px-4 py-2 rounded ${filter === 'completed' ? 'bg-green-400 text-white' : 'bg-green-200'}`}
+          className={`px-4 py-2 rounded ${filter === 'completed' ? 'bg-green-800 text-white' : 'bg-green-300 hover:bg-green-500 duration-250'}`}
           onClick={() => setFilter('completed')}
         >
           Concluídas
@@ -98,9 +98,9 @@ export default function Home() {
         {filteredTasks.map((t) => (
           <li
             key={t.id}
-            className={`border-b py-4 px-4 flex justify-between items-center ${
-              t.completed ? "bg-green-100 line-through text-gray-500" : "bg-white"
-            } rounded-lg mb-2 shadow-sm`}
+            className={`border-b py-2 px-2 flex justify-between items-center ${
+              t.completed ? "bg-green-100  text-gray-500" : "bg-white"
+            } rounded-small mb-2 shadow-sm`}
           >
             <div className="flex flex-col max-w-[70%]">
               <h3 className="font-bold text-lg text-gray-800">{t.title}</h3>
@@ -111,27 +111,27 @@ export default function Home() {
               <div className="flex gap-2">
                 <Link
                   href={`/edit?id=${t.id}&title=${t.title}&description=${t.description}`}
-                  className="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition"
+                  className="bg-yellow-800 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition duration-200"
                 >
                   Editar
                 </Link>
 
                 <button
                   onClick={() => handleDelete(t.id)}
-                  className="bg-red-500 text-white p-2 rounded hover:bg-red-600 transition"
+                  className="bg-red-800 text-white p-2 rounded hover:bg-red-600 transition duration-200"
                 >
-                  ❌ Deletar
+                Deletar
                 </button>
 
                 <button
                   onClick={() => handleComplete(t.id)}
-                  className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition"
+                  className="bg-green-800 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition duration-200"
                 >
                   Completar
                 </button>
               </div>
             ) : (
-              <p className="mt-2 text-green-600 font-semibold">✅ Tarefa concluída</p>
+              <p className="mt-2 text-green-950 font-semibold">Tarefa concluída</p>
             )}
           </li>
         ))}

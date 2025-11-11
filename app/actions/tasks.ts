@@ -36,7 +36,7 @@ export async function getTaskById(id: number) {
 
 export async function editTask(formData: FormTasksType) {
   try {
-    console.log("🔍 Editando tarefa:", formData);
+    console.log("verificando edicao:", formData);
     const { id, title, description } = formData;
     await API.put(`/tasks/${id}`, { title, description });
     revalidatePath("/");
